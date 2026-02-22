@@ -1,0 +1,14 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Kaos Polos",
+      "price": 75000,
+      "image": "https://via.placeholder.com/150"
+    }
+  ],
+  
+  "users": [],
+  "orders": []
+
+}

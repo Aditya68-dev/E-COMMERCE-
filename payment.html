@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - Buku Senja</title>
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(to right,#141e30,#243b55);
+  font-family:sans-serif;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  width:380px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  text-align:center;
+}
+
+input, button{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+button{
+  background:#243b55;
+  color:white;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#1e3c72;
+}
+
+#msg{
+  margin-top:10px;
+  font-weight:bold;
+}
+
+a{
+  color:#1e3c72;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+#successCard h2{
+  color:green;
+  margin-bottom:15px;
+}
+
+@media (max-width:400px){
+  .card{
+    width:90%;
+    padding:30px;
+  }
+  input, button{
+    font-size:14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="paymentCard">
+  <h2>Payment</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="number" id="amount" placeholder="Jumlah Bayar">
+  <button onclick="pay()">Konfirmasi Pembayaran</button>
+  <div id="msg"></div>
+
+  <p>Nomor Dana: 087894940282</p>
+  <p>Nomor Gopay: 087894940282</p>
+  <p>Bank Jago: 106718369232</p>
+</div>
+
+<div class="card" id="successCard" style="display:none;">
+  <h2>Sukses Membayar ✅</h2>
+  <p>Terima kasih sudah melakukan pembayaran.</p>
+  <p><a id="waLink" href="" target="_blank">Klik untuk kirim notifikasi ke WhatsApp</a></p>
+</div>
+
+<script>
+async function pay(){
+  const username = document.getElementById("username").value;
+  const amount = document.getElementById("amount").value;
+
+  if(!username || !amount){
+    alert("Isi semua field!");
+    return;
+  }
+
+  const res = await fetch("/payment",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ username, amount })
+  });
+
+  const data = await res.json();
+
+  if(data.success){
+    document.getElementById("paymentCard").style.display="none";
+    document.getElementById("successCard").style.display="block";
+
+    const waNumber = "628895204312";
+    const waMessage = `User ${username} telah melakukan pembayaran sebesar ${amount}`;
+    document.getElementById("waLink").href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+  } else {
+    document.getElementById("msg").innerText = data.message;
+    document.getElementById("msg").style.color="red";
+  }
+}
+</script>
+
+</body>
+</html>

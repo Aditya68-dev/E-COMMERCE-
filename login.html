@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Buku Senja</title>
+<style>
+body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;font-family:sans-serif;background:linear-gradient(to right,#141e30,#243b55);}
+.card{background:white;padding:40px;width:350px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+input,button{width:100%;padding:10px;margin:10px 0;border-radius:6px;}
+button{background:#243b55;color:white;border:none;cursor:pointer;}
+a{display:block;text-align:center;margin-top:10px;color:#243b55;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Username" required>
+<input type="password" id="password" placeholder="Password" required>
+<button onclick="login()">Login</button>
+<a href="/register.html">Belum punya akun? Daftar</a>
+</div>
+
+<script>
+async function login(){
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  // Kirim ke server
+  const res = await fetch("/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password })
+  });
+
+  const text = await res.text();
+
+  if(text === "success"){
+    // ✅ LANGSUNG KE PAYMENT
+    window.location.href = "payment.html";
+  } else {
+    alert(text);
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Senja</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#111;
+    color:white;
+    position:relative;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.search-box{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.search-box input{
+    width:60%;
+    padding:8px 15px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+}
+
+.hamburger{
+    display:none;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+.hero{
+    background:linear-gradient(to right,#1e3c72,#2a5298);
+    color:white;
+    padding:60px 40px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+/* ================= CATEGORY ================= */
+.category{
+    padding:40px;
+}
+
+.category h2{
+    margin-bottom:20px;
+}
+
+.category-list{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.category-list div{
+    background:#ddd;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* ================= PRODUCT ================= */
+.product{
+    padding:40px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    border-radius:8px;
+}
+
+.card h3{
+    margin-top:10px;
+    font-size:14px;
+}
+
+.price{
+    margin-top:6px;
+    font-weight:bold;
+    color:#1e3c72;
+}
+
+.card button{
+    margin-top:10px;
+    width:100%;
+    padding:8px;
+    border:none;
+    background:#1e3c72;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* ================= WHY SECTION ================= */
+.why{
+    padding:60px 40px;
+    background:white;
+    text-align:center;
+}
+
+.why h2{
+    margin-bottom:20px;
+}
+
+.why-box{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.why-box div{
+    background:#f0f0f0;
+    padding:20px;
+    border-radius:10px;
+    width:250px;
+}
+
+/* ================= ARTICLE ================= */
+.article{
+    padding:60px 40px;
+}
+
+.article h2{
+    margin-bottom:20px;
+}
+
+.article-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.article-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    flex:1;
+    min-width:280px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#111;
+    color:white;
+    padding:40px;
+    text-align:center;
+}
+
+footer p{
+    margin:10px 0;
+    font-size:14px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+    .search-box{ display:none; }
+
+    .menu{
+        position:absolute;
+        top:60px;
+        right:0;
+        background:#111;
+        width:200px;
+        flex-direction:column;
+        padding:20px;
+        display:none;
+    }
+
+    .menu.active{ display:flex; }
+
+    .hamburger{ display:block; }
+
+    .why-box{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .article-container{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Buku Senja</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Cari buku...">
+    </div>
+
+    <div class="menu" id="menu">
+        <a href="#">Login</a>
+        <a href="#">User</a>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+<section class="hero">
+    <h1>Temukan Buku Favoritmu</h1>
+</section>
+
+<section class="category">
+<h2>Kategori</h2>
+<div class="category-list">
+<div>Novel</div>
+<div>Romance</div>
+<div>Horor</div>
+<div>Self Improvement</div>
+<div>Bisnis</div>
+<div>Teknologi</div>
+<div>Sejarah</div>
+<div>Agama</div>
+<div>Psikologi</div>
+<div>Filsafat</div>
+<div>Motivasi</div>
+<div>Komik</div>
+<div>Anak-anak</div>
+<div>Investasi</div>
+<div>Biografi</div>
+<div>Thriller</div>
+</div>
+</section>
+
+<section class="product">
+<h2>20 Buku Terpopuler</h2>
+<div class="product-grid">
+
+<!-- 20 Books -->
+<script>
+for(let i=1;i<=20;i++){
+document.write(`
+<div class="card">
+<img src="https://picsum.photos/300/400?random=${i}">
+<h3>Buku Inspiratif ${i}</h3>
+<div class="price">Rp ${80000 + (i*1000)}</div>
+<button onclick="goToLogin()">Beli</button>
+</div>
+`);
+}
+</script>
+
+</div>
+</section>
+
+<section class="why">
+<h2>Mengapa Memilih Buku Senja?</h2>
+<div class="why-box">
+<div>
+<h3>Koleksi Lengkap</h3>
+<p>Kami menyediakan berbagai genre buku terbaru dan best seller.</p>
+</div>
+<div>
+<h3>Harga Terjangkau</h3>
+<p>Harga bersaing dengan kualitas terbaik.</p>
+</div>
+<div>
+<h3>Pengiriman Cepat</h3>
+<p>Proses cepat dan aman ke seluruh Indonesia.</p>
+</div>
+</div>
+</section>
+
+<section class="article">
+<h2>Artikel Rekomendasi</h2>
+<div class="article-container">
+<div class="article-card">
+<h3>5 Buku Self Improvement Terbaik 2026</h3>
+<p>Rekomendasi buku untuk meningkatkan pola pikir, disiplin, dan produktivitas kamu.</p>
+</div>
+<div class="article-card">
+<h3>Kenapa Membaca Buku Bisa Mengubah Hidup?</h3>
+<p>Membaca membantu memperluas wawasan, meningkatkan empati, dan memperkuat mental.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<h3>Buku Senja</h3>
+<p>Toko buku online terpercaya dengan koleksi lengkap.</p>
+<p>© 2026 Buku Senja. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+</script>
+<script>
+function goToLogin(){
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
